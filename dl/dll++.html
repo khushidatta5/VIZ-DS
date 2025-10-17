@@ -1,0 +1,273 @@
+
+ 
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Doubly Linked List Operations</title>
+     <style>
+         body {
+             font-family: 'Arial', sans-serif;
+             background: linear-gradient(45deg, #ff6b81, #6a5dff);
+             padding: 40px;
+             text-align: center;
+             color: #fff;
+         }
+ 
+         h1 {
+             font-size: 36px;
+             margin-bottom: 20px;
+             text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+         }
+ 
+         button {
+             padding: 15px 30px;
+             margin: 15px;
+             font-size: 16px;
+             background: linear-gradient(45deg, #4CAF50, #388E3C);
+             color: white;
+             border: none;
+             border-radius: 8px;
+             cursor: pointer;
+             transition: all 0.3s ease;
+             box-shadow: 0 6px 10px rgba(0, 0, 0, 0.1);
+         }
+ 
+         button:hover {
+             background: linear-gradient(45deg, #388E3C, #4CAF50);
+             box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+             transform: translateY(-2px);
+         }
+ 
+         #listContainer {
+             margin-top: 20px;
+             padding: 20px;
+             border-radius: 12px;
+             background: #333;
+             max-width: 600px;
+             margin-left: auto;
+             margin-right: auto;
+             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+             min-height: 80px;
+             color: #fff;
+         }
+ 
+         .node {
+             display: inline-block;
+             padding: 15px;
+             margin: 10px;
+             background: linear-gradient(135deg, #3b5998, #8b9dc3);
+             border-radius: 10px;
+             color: white;
+             font-size: 18px;
+             text-align: center;
+             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+             transition: all 0.3s ease;
+         }
+ 
+         .node:hover {
+             transform: scale(1.05);
+             box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+         }
+ 
+         .next {
+             margin-left: 12px;
+             font-weight: bold;
+             font-size: 24px;
+             color: #ffeb3b;
+         }
+     </style>
+ </head>
+ <body>
+ 
+     <h1>Doubly Linked List Operations</h1>
+ 
+     <div>
+         <button onclick="addNode()">Add Node to Rear</button>
+         <button onclick="addNodeFront()">Add Node to Front</button>
+         <button onclick="addNodeAtPosition()">Add Node at Position</button>
+         <button onclick="removeNodeFront()">Remove Node from Front</button>
+         <button onclick="removeNodeRear()">Remove Node from Rear</button>
+         <button onclick="traverseList()">Traverse List</button>
+     </div>
+ 
+     <div id="listContainer"></div>
+ 
+     <script>
+         class Node {
+             constructor(data) {
+                 this.data = data;
+                 this.prev = null;
+                 this.next = null;
+             }
+         }
+ 
+         class DoublyLinkedList {
+             constructor() {
+                 this.head = null;
+                 this.tail = null;
+             }
+ 
+             // Add node to the rear
+             addNode(data) {
+                 const newNode = new Node(data);
+ 
+                 if (this.tail === null) {
+                     this.head = this.tail = newNode;
+                 } else {
+                     this.tail.next = newNode;
+                     newNode.prev = this.tail;
+                     this.tail = newNode;
+                 }
+                 this.renderList();
+             }
+ 
+             // Add node to the front
+             addNodeFront(data) {
+                 const newNode = new Node(data);
+ 
+                 if (this.head === null) {
+                     this.head = this.tail = newNode;
+                 } else {
+                     newNode.next = this.head;
+                     this.head.prev = newNode;
+                     this.head = newNode;
+                 }
+                 this.renderList();
+             }
+ 
+             // Add node at a given position
+             addNodeAtPosition(data, position) {
+                 const newNode = new Node(data);
+ 
+                 if (position === 0) {
+                     this.addNodeFront(data);
+                     return;
+                 }
+ 
+                 let current = this.head;
+                 let index = 0;
+                 while (current && index < position) {
+                     current = current.next;
+                     index++;
+                 }
+ 
+                 if (current === null) {
+                     this.addNode(data);  // Add at the end if position is out of bounds
+                 } else {
+                     newNode.next = current;
+                     newNode.prev = current.prev;
+                     if (current.prev) current.prev.next = newNode;
+                     current.prev = newNode;
+                     if (current === this.head) this.head = newNode; // Handle edge case if inserting at the head
+                     this.renderList();
+                 }
+             }
+ 
+             // Remove node from the front
+             removeNodeFront() {
+                 if (this.head === null) return;
+ 
+                 if (this.head === this.tail) {
+                     this.head = this.tail = null;  // List is now empty
+                 } else {
+                     this.head = this.head.next;
+                     this.head.prev = null;
+                 }
+                 this.renderList();
+             }
+ 
+             // Remove node from the rear
+             removeNodeRear() {
+                 if (this.tail === null) return;
+ 
+                 if (this.tail === this.head) {
+                     this.head = this.tail = null;  // List is now empty
+                 } else {
+                     this.tail = this.tail.prev;
+                     this.tail.next = null;
+                 }
+                 this.renderList();
+             }
+ 
+             // Traverse the list
+             traverseList() {
+                 let current = this.head;
+                 let result = '';
+                 while (current) {
+                     result += current.data + ' <-> ';
+                     current = current.next;
+                 }
+                 result = result.slice(0, -5); // Remove the trailing '<->'
+                 document.getElementById('listContainer').innerHTML = result; // Display in container
+             }
+ 
+             // Render the list in the container
+             renderList() {
+                 const listContainer = document.getElementById('listContainer');
+                 listContainer.innerHTML = '';
+ 
+                 let current = this.head;
+                 while (current) {
+                     const nodeElement = document.createElement('div');
+                     nodeElement.classList.add('node');
+                     nodeElement.innerHTML = current.data;
+                     if (current.next) {
+                         const nextArrow = document.createElement('span');
+                         nextArrow.classList.add('next');
+                         nextArrow.innerHTML = '<strong>&rarr;</strong>';
+                         nodeElement.appendChild(nextArrow);
+                     }
+                     listContainer.appendChild(nodeElement);
+                     current = current.next;
+                 }
+             }
+         }
+ 
+         // Initialize the doubly linked list
+         const dll = new DoublyLinkedList();
+ 
+         // Add node to the rear
+         function addNode() {
+             const nodeValue = prompt('Enter value for new node:');
+             if (nodeValue !== null) {
+                 dll.addNode(nodeValue);
+             }
+         }
+ 
+         // Add node to the front
+         function addNodeFront() {
+             const nodeValue = prompt('Enter value for new node at front:');
+             if (nodeValue !== null) {
+                 dll.addNodeFront(nodeValue);
+             }
+         }
+ 
+         // Add node at a specific position
+         function addNodeAtPosition() {
+             const nodeValue = prompt('Enter value for new node:');
+             const position = prompt('Enter position to insert at:');
+             if (nodeValue !== null && position !== null) {
+                 dll.addNodeAtPosition(nodeValue, parseInt(position));
+             }
+         }
+ 
+         // Remove node from the front
+         function removeNodeFront() {
+             dll.removeNodeFront();
+         }
+ 
+         // Remove node from the rear
+         function removeNodeRear() {
+             dll.removeNodeRear();
+         }
+ 
+         // Traverse the list and display it
+         function traverseList() {
+             dll.traverseList();
+         }
+     </script>
+ </body>
+ </html>
+ 

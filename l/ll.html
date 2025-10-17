@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linked List Visualizer</title>
+    <link rel="stylesheet" href="ll.css">
+</head>
+<body>
+    <header>
+        <h1 class="heading">Linked List Visualizer</h1>
+    </header>
+    <div class="container">
+        <input type="number" id="inputValue" placeholder="Enter value" required>
+        <button onclick="addNode()">Add Node</button><br><br>
+        <input type="number" id="deleteValue" placeholder="Delete value" required>
+        <button onclick="deleteNode()">Delete Node</button><br><br>
+        <button onclick="reset()">Reset</button>
+    </div>
+    <div class="linked-list" id="linkedList"></div>
+
+    <script src="ll.js"></script>
+</body>
+</html>

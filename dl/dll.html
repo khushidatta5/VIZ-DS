@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doubly Linked List Operations</title>
+    <!-- <link rel="stylesheet" href="dll.css"> -->
+     <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: cyan;
+            background:  linear-gradient(to right, #4a4a53, #9b2323);
+
+        }
+        
+        h1 {
+            color: #fff;
+        }
+        
+        .list-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .node {
+            display: flex;     
+            flex-direction: row;
+            align-items: center;
+            background-color: #909090;
+            color: #ffffff;
+            padding: 10px;
+            margin: 10px;
+            border-radius: 5px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+        }
+        
+        .node-data, .node-address {
+            padding: 18px;
+            height: 10px;
+            border: 1px solid white;
+            text-align: center;
+        }
+        
+        .node-data {
+            font-weight: 900;
+            font-size: 1.2rem;
+            border-radius: 5px 0px 0px 5px;
+            border-right: 0px;
+            /*font-size: 0.3em;*/
+        }
+        
+        .node-address {
+            font-size: 0.8rem;
+            font-weight: 900;
+            font-size: 1.2em;
+            font-style: italic;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #222;
+            color: #ffffff;
+            min-width: 60px;
+        }
+        
+        .node-prev {
+            border-radius: 0px;
+            border-right: 0px;
+        }
+        
+        .node-next {
+            border-radius: 0px 5px 5px 0px;
+        }
+        
+        .node-arrow {
+            width: 30px;
+            height: 2px;
+            background-color: white;
+            margin: 0 5px;
+            position: relative;
+        }
+        
+        .node-arrow::before,
+        .node-arrow::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            width: 0;
+            height: 0;
+            border-style: solid;
+        }
+        
+        .node-arrow::before {
+            left: -10px;
+            border-width: 5px 10px 5px 0;
+            border-color: transparent white transparent transparent;
+        }
+        
+        .node-arrow::after {
+            right: -10px;
+            border-width: 5px 0 5px 10px;
+            border-color: transparent transparent transparent white;
+        }
+        button{
+            margin: 10px;
+            background: #e2d6bd;
+            color: #3b2424;
+            border: none;
+            width: fit-content;
+            padding: 10px;
+            gap:10px ;
+            height: 50px;
+            border-radius: 15px;
+            font-size: 1.3em;
+            font-family: cursive;
+        }
+        button:hover{
+            background-color: black;
+            color: #e2d6bd;
+        }
+     </style>
+</head>
+<body>
+
+    <h1>Doubly Linked List Operations</h1>
+
+    <div>
+        <button onclick="addNode()">Add Node to Rear</button>
+        <button onclick="removeNode()">Remove Node from Rear</button>
+        <button onclick="traverseList()">Traverse List</button>
+    </div>
+
+    <div id="listContainer" class="list-container"></div>
+    <script>
+        class Node {
+            constructor(data) {
+                this.data = data;
+                this.prev = null;
+                this.next = null;
+                this.address = Math.floor(1000 + Math.random() * 9000); // Random address
+            }
+        }
+        
+        class DoublyLinkedList {
+            constructor() {
+                this.head = null;
+                this.tail = null;
+            }
+        
+            addNode(data) {
+                const newNode = new Node(data);
+        
+                if (this.tail === null) {
+                    this.head = this.tail = newNode;
+                } else {
+                    newNode.prev = this.tail;
+                    this.tail.next = newNode;
+                    newNode.address = Math.floor(1000 + Math.random() * 9000);
+                    this.tail = newNode;
+                }
+                this.renderList();
+            }
+        
+            removeNode() {
+                if (this.tail === null) return;
+        
+                if (this.tail.prev === null) {
+                    this.head = this.tail = null;
+                } else {
+                    this.tail = this.tail.prev;
+                    this.tail.next = null;
+                }
+                this.renderList();
+            }
+        
+            traverseList() {
+                let current = this.head;
+                let result = '';
+                while (current) {
+                    result += `[ ${current.address} | ${current.data} ] ⇄ `;
+                    current = current.next;
+                }
+                alert('List Traversal: ' + result.slice(0, -3));
+            }
+        
+            renderList() {
+                const listContainer = document.getElementById('listContainer');
+                listContainer.innerHTML = '';
+            
+                let current = this.head;
+                while (current) {
+                    const nodeElement = document.createElement('div');
+                    nodeElement.classList.add('node');
+            
+                    const prevAddress = document.createElement('div');
+                    prevAddress.classList.add('node-address');
+                    prevAddress.textContent = current.prev ? current.prev.address : 'NULL';
+            
+                    const dataElement = document.createElement('div');
+                    dataElement.classList.add('node-data');
+                    dataElement.textContent = current.data;
+            
+                    const nextAddress = document.createElement('div');
+                    nextAddress.classList.add('node-address');
+                    nextAddress.textContent = current.next ? current.next.address : 'NULL';
+            
+                    nodeElement.appendChild(prevAddress);
+                    nodeElement.appendChild(dataElement);
+                    nodeElement.appendChild(nextAddress);
+            
+                    listContainer.appendChild(nodeElement);
+            
+                    // Add a single shared double arrow (⇄) between nodes
+                    if (current.next) {
+                        const sharedArrow = document.createElement('div');
+                        sharedArrow.classList.add('node-arrow');
+                        sharedArrow.innerHTML = '⇄'; 
+                        listContainer.appendChild(sharedArrow);
+                    }
+            
+                    current = current.next;
+                }
+            }
+            
+        }
+        
+        // Initialize Doubly Linked List
+        const dll = new DoublyLinkedList();
+        
+        function addNode() {
+            const nodeValue = prompt('Enter value for new node:');
+            if (nodeValue !== null) {
+                dll.addNode(nodeValue);
+            }
+        }
+        
+        function removeNode() {
+            dll.removeNode();
+        }
+        
+        function traverseList() {
+            dll.traverseList();
+        }
+        
+    </script>
+    <!-- <script src="dll.js"></script> -->
+</body>
+</html>

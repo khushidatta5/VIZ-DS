@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>vids | Home</title>
+    <style>
+        /* Body styles */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff7e5f, #feb47b); /* Gradient background */
+            animation: gradientAnimation 5s ease infinite;
+        }
+
+        /* Container for the heading and links */
+        .container {
+            text-align: center;
+            color: white;
+        }
+
+        /* Vids heading animation */
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 40px;
+            animation: textAnimation 3s ease-in-out infinite alternate;
+        }
+        h2{
+            font-size: 2rem;
+            margin-bottom: 40px;
+            animation: textAnimation 3s ease-in-out infinite alternate;
+        }
+
+        /* Animation for the heading */
+        @keyframes textAnimation {
+            0% {
+                color: grey;
+                transform: translateY(0);
+            }
+            50% {
+                color:#fff;
+                transform: translateY(-10px);
+            }
+            100% {
+                color:blueviolet;
+                transform: translateY(0);
+            }
+        }
+
+        /* Link styles */
+        a {
+            display: block;
+            font-size: 1.5rem;
+            margin: 10px 0;
+            text-decoration: none;
+            color: #fff;
+            background: linear-gradient(135deg, #e7ff5f, #feb47b); /* Gradient background for links */
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        /* Hover effect for links */
+        a:hover {
+            background-color: #7bfe97;
+            transform: translateY(-5px); /* Slight movement on hover */
+        }
+
+        /* Background gradient animation */
+        @keyframes gradientAnimation {
+            0% {
+                background: linear-gradient(135deg, hsl(212, 100%, 69%), hsl(294, 98%, 74%));
+            }
+            50% {
+                background: linear-gradient(135deg,#1114cb, #73227f);
+            }
+            100% {
+                background: linear-gradient(135deg, #5107b2, #ea7bfe);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>VIZ DS</h1>
+        <h2>The Ultimate Learning Surf For Beginners</h2>
+        <a href="file:///C:/projects/dsminiproject/s/s.html">Stack</a>
+        <a href="file:///C:/projects/dsminiproject/q/q.html">Queue</a>
+        <a href="file:///C:/projects/dsminiproject/l/ll.html">Linked List</a>
+        <a href="file:///C:/projects/dsminiproject/dl/dll.html">Doubly Linked List</a>
+        <a href="file:///C:/projects/dsminiproject/cl/cll.html">Circular Linked List</a>
+    </div>
+</body>
+</html>

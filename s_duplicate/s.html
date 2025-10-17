@@ -1,0 +1,47 @@
+<!-- <!DOCTYPE html> -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stack Visualizer</title>
+    <link rel="stylesheet" href="s.css">
+</head>
+<body>
+    <header>
+        <h1 class="heading">Stack Visualizer</h1>
+    </header>
+    <div class="holder_full">
+        <div class="container">
+            <input type="number" id="inputValue" placeholder="Enter value" required>
+            <button onclick="push()">Push</button>
+            <button onclick="pop()">Pop</button>
+            <button onclick="reset()">Reset</button>
+        </div>
+       <div class="stack_info_holder">
+        <div class="stack" id="stack"></div>
+        <div class="info">
+            <div class="sec1">
+                <h3>Top of the Stack:-</h3>
+                <button class="box"></button>
+            </div>
+            <div class="sec1 sec2">
+                <h3>Last Pushed Item:-</h3>
+                <button class="box"></button>
+            </div>
+            <div class="sec1 sec3">
+                <h3>Last Popped Item:-</h3>
+                <button class="box"></button>
+            </div>
+            <div class="sec1 sec4">
+                <h3>Size of the Stack:-</h3>
+                <button class="box">-1</button> 
+            </div>
+    
+        </div>
+       </div>
+    </div>
+
+    <script src="s.js"></script>
+</body>
+</html>
+

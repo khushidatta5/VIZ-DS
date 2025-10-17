@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Circular Linked List Visualization</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #8a7974, #8283c3);
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .container {
+            background-color: rgba(0, 0, 0, 0.7);
+            border-radius: 15px;
+            padding: 30px;
+            width: 1000px;
+            box-shadow: 0px 15px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            font-size: 32px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        input {
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #fff;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            width: 70%;
+            outline: none;
+        }
+
+        button {
+            background: linear-gradient(135deg, #8562c7, #aba79c);
+            color: #fff;
+            padding: 15px;
+            width:fit-content;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.3em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #99FF99, #66B3FF);
+        }
+
+        .list-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 20px auto;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .node {
+            background: linear-gradient(135deg, #FFB6C1, #FF69B4);
+            color: white;
+            padding: 10px;
+            border-radius: 50%;
+            position: absolute;
+            text-align: center;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .node:hover {
+            transform: scale(1.1);
+        }
+
+        .arrow {
+            position: absolute;
+            font-size: 20px;
+            color: white;
+        }
+
+        #traversedList {
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Circular Linked List</h1>
+   
+
+    <input type="text" id="nodeValue" placeholder="Enter node value...">
+    <div style="display: flex;justify-content:center;align-items:center;">
+    <button onclick="addNode()">Add Node</button>
+    <button onclick="removeNode()">Remove Node</button>
+    <button onclick="addNodeMiddle()">Add in Middle</button>
+    <!-- <button onclick="removeNodeMiddle()">Remove from Middle</button> -->
+    <button onclick="traverseList()">Traverse List</button>
+</div>
+    <div id="listContainer" class="list-container"></div>
+
+    <div id="traversedList"></div>
+</div>
+
+<script>
+    class Node {
+        constructor(data) {
+            this.data = data;
+            this.next = null;
+        }
+    }
+
+    class CircularLinkedList {
+        constructor() {
+            this.head = null;
+            this.tail = null;
+        }
+
+        // Add node at the end
+        addNode(data) {
+            const newNode = new Node(data);
+            if (!this.head) {
+                this.head = this.tail = newNode;
+                newNode.next = this.head;
+            } else {
+                this.tail.next = newNode;
+                this.tail = newNode;
+                this.tail.next = this.head;
+            }
+            this.renderList();
+        }
+
+        // Remove last node
+        removeNode() {
+            if (!this.head) return;
+
+            if (this.head === this.tail) {
+                this.head = this.tail = null;
+            } else {
+                let current = this.head;
+                while (current.next !== this.tail) {
+                    current = current.next;
+                }
+                current.next = this.head;
+                this.tail = current;
+            }
+            this.renderList();
+        }
+
+        // Add node in the middle
+        addNodeMiddle() {
+            if (!this.head) {
+                alert("List is empty! Adding node as the first node.");
+                return this.addNode(document.getElementById("nodeValue").value);
+            }
+
+            const newNode = new Node(document.getElementById("nodeValue").value);
+            let slow = this.head, fast = this.head;
+            while (fast.next !== this.head && fast.next.next !== this.head) {
+                slow = slow.next;
+                fast = fast.next.next;
+            }
+
+            newNode.next = slow.next;
+            slow.next = newNode;
+            this.renderList();
+        }
+
+        // Remove node from the middle
+        removeNodeMiddle() {
+            if (!this.head || this.head === this.tail) {
+                return this.removeNode();
+            }
+
+            let slow = this.head, fast = this.head, prev = null;
+            while (fast.next !== this.head && fast.next.next !== this.head) {
+                prev = slow;
+                slow = slow.next;
+                fast = fast.next.next;
+            }
+
+            prev.next = slow.next;
+            this.renderList();
+        }
+
+        // Traverse and display list
+        traverseList() {
+            if (!this.head) {
+                document.getElementById("traversedList").innerHTML = "The list is empty!";
+                return;
+            }
+
+            let current = this.head, result = "";
+            do {
+                result += current.data + " → ";
+                current = current.next;
+            } while (current !== this.head);
+
+            document.getElementById("traversedList").innerHTML = "List Traversal: " + result.slice(0, -3);
+        }
+
+        // Render list visually
+        renderList() {
+            const listContainer = document.getElementById("listContainer");
+            listContainer.innerHTML = "";
+
+            if (!this.head) return;
+
+            let current = this.head, totalNodes = this.getNodeCount(), angleStep = (2 * Math.PI) / totalNodes;
+            let index = 0, radius = 120;
+
+            do {
+                const nodeElement = document.createElement("div");
+                nodeElement.classList.add("node");
+                nodeElement.innerHTML = current.data;
+
+                const angle = angleStep * index;
+                const x = Math.cos(angle) * radius + 150;
+                const y = Math.sin(angle) * radius + 150;
+                nodeElement.style.left = `${x}px`;
+                nodeElement.style.top = `${y}px`;
+
+                listContainer.appendChild(nodeElement);
+                current = current.next;
+                index++;
+            } while (current !== this.head);
+        }
+
+        getNodeCount() {
+            if (!this.head) return 0;
+            let count = 0, current = this.head;
+            do {
+                count++;
+                current = current.next;
+            } while (current !== this.head);
+            return count;
+        }
+    }
+
+    const cll = new CircularLinkedList();
+
+    function addNode() { cll.addNode(document.getElementById("nodeValue").value); }
+    function removeNode() { cll.removeNode(); }
+    function addNodeMiddle() { cll.addNodeMiddle(); }
+    function removeNodeMiddle() { cll.removeNodeMiddle(); }
+    function traverseList() { cll.traverseList(); }
+</script>
+
+</body>
+</html>

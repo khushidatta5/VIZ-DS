@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Circular Linked List Visualization</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+        
+        .container {
+            text-align: center;
+        }
+        
+        .controls {
+            margin-bottom: 20px;
+        }
+        
+        input[type="text"] {
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+        
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            background-color: #007bff;
+            color: white;
+            border-radius: 5px;
+        }
+        
+        button:hover {
+            background-color: #0056b3;
+        }
+        
+        .circle-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 0 auto;
+            border: 2px dashed #007bff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .node {
+            width: 50px;
+            height: 50px;
+            background-color: #007bff;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            transform-origin: center;
+        }
+        
+        .connector {
+            position: absolute;
+            width: 2px;
+            height: 100px;
+            background-color: #007bff;
+            transform-origin: top;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Circular Linked List Visualization</h1>
+        <div class="controls">
+            <input type="text" id="nodeValue" placeholder="Enter node value">
+            <button onclick="insertNode()">Insert Node</button>
+            <button onclick="removeNode()">Remove Node</button>
+        </div>
+        <div class="circle-container" id="circleContainer">
+            <!-- Nodes will be dynamically inserted here -->
+        </div>
+    </div>
+    <script>
+        const circleContainer = document.getElementById('circleContainer');
+let nodes = [];
+
+function insertNode() {
+    const nodeValue = document.getElementById('nodeValue').value;
+    if (!nodeValue) {
+        alert("Please enter a value!");
+        return;
+    }
+
+    // Create a new node
+    const node = document.createElement('div');
+    node.classList.add('node');
+    node.textContent = nodeValue;
+
+    // Add the node to the circle container
+    circleContainer.appendChild(node);
+
+    // Update the nodes array
+    nodes.push(node);
+
+    // Position the nodes in a circle
+    positionNodes();
+}
+
+function removeNode() {
+    if (nodes.length === 0) {
+        alert("No nodes to remove!");
+        return;
+    }
+
+    // Remove the last node
+    const lastNode = nodes.pop();
+    circleContainer.removeChild(lastNode);
+
+    // Reposition the remaining nodes
+    positionNodes();
+}
+
+function positionNodes() {
+    const radius = 120; // Radius of the circle
+    const angle = (2 * Math.PI) / nodes.length; // Angle between nodes
+
+    nodes.forEach((node, index) => {
+        const x = Math.cos(angle * index) * radius + 150; // 150 is the center offset
+        const y = Math.sin(angle * index) * radius + 150; // 150 is the center offset
+        node.style.left = `${x}px`;
+        node.style.top = `${y}px`;
+    });
+
+    // Add connectors between nodes
+    addConnectors();
+}
+
+function addConnectors() {
+    // Remove existing connectors
+    const existingConnectors = document.querySelectorAll('.connector');
+    existingConnectors.forEach(connector => connector.remove());
+
+    // Add new connectors
+    for (let i = 0; i < nodes.length; i++) {
+        const startNode = nodes[i];
+        const endNode = nodes[(i + 1) % nodes.length]; // Circular connection
+
+        const startX = startNode.offsetLeft + 25; // 25 is half the node width
+        const startY = startNode.offsetTop + 25; // 25 is half the node height
+        const endX = endNode.offsetLeft + 25;
+        const endY = endNode.offsetTop + 25;
+
+        const connector = document.createElement('div');
+        connector.classList.add('connector');
+
+        // Calculate the length and angle of the connector
+        const length = Math.sqrt((endX - startX) ** 2 + (endY - startY) ** 2);
+        const angle = Math.atan2(endY - startY, endX - startX) * (180 / Math.PI);
+
+        connector.style.width = `${length}px`;
+        connector.style.transform = `rotate(${angle}deg)`;
+        connector.style.left = `${startX}px`;
+        connector.style.top = `${startY}px`;
+
+        circleContainer.appendChild(connector);
+    }
+}
+    </script>
+</body>
+</html>

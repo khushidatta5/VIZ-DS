@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Queue Visualizer</title>
+    <link rel="stylesheet" href="que.css">
+</head>
+
+<body>
+    <header>
+        <h1 class="heading">Queue Visualizer</h1>
+    </header>
+    <div class="container">
+        <input type="number" id="inputValue" placeholder="Enter value" required>
+        <button onclick="enqueue()">Enqueue</button>
+        <button onclick="dequeue()">Dequeue</button>
+        <button onclick="reset()">Reset</button>
+    </div>
+    <div class="parent">
+    <div class="queue" id="queue">
+        <div class="underflow">
+            Queue underflow!!
+        </div>
+    </div>
+   
+    <div class="holder_full">
+        <div class="que_info_holder">
+            <div class="stack" id="stack"></div>
+            <div class="info">
+                <div class="sec1">
+                    <h3>Queue Rear:-</h3>
+                    <button class="box"></button>
+                </div>
+                <div class="sec1 sec2">
+                    <h3>Queue Front:-</h3>
+                    <button class="box"></button>
+                </div>
+                <div class="sec1 sec3">
+                    <h3>Last dequeued Item:-</h3>
+                    <button class="box"></button>
+                </div>
+                <div class="sec1 sec4">
+                    <h3>Size of the queue:-</h3>
+                    <button class="box">-1</button>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+        <script src="que.js"></script>
+</body>
+
+</html>
